@@ -28,7 +28,6 @@ def ndcg(ranked_grades):
 
 def methods(role, job):
     jd = synth.ROLES[role]["jd"]
-    jd_skills = job.required + job.preferred
 
     def tfidf_only(text, names):
         return 100 * TF.score(text, jd)
