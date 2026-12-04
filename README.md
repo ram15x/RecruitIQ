@@ -48,6 +48,8 @@ To measure the scorer, I generated synthetic resumes for five roles in several s
 
 Swapping the name, pronouns and personal-detail lines on the same resume changed the RecruitIQ score by exactly 0. TF-IDF alone moved by up to 1.5 points.
 
+**What this does not show.** The resumes are synthetic and written by me, in shapes I chose, so the table measures how the scorer handles those known shapes, not hiring quality. The scorer was built against the same shapes, so these figures are likely to be higher than on real resumes. No evaluation on real resumes has been done.
+
 ## Architecture
 
 ```
