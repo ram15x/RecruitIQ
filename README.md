@@ -1,12 +1,6 @@
 # RecruitIQ
 
-**Score it. Show the evidence. A person decides.**
-
 RecruitIQ helps a recruiter get through a pile of resumes without handing the decision to a model. It reads each resume against a job, gives it a score that can be fully explained, shows the lines of the resume that back each skill up, and then stops. A person has to write down a reason before anyone is shortlisted or rejected.
-
-## How it helps
-
-Screening hundreds of resumes is slow, and the usual shortcuts, keyword matching and black-box ranking, reward keyword stuffing and hide how a number was made. RecruitIQ ranks a pile quickly and keeps every score explainable: each result carries its weights, its evidence and the exact points a missing skill is costing. Candidates are shown without names first, hidden text aimed at a scorer is flagged instead of rewarded, and every decision is recorded with who made it and why.
 
 ## What it does
 
@@ -38,7 +32,7 @@ Skills come from a hand-written ontology in `data/skills.yaml` (72 skills with a
 
 ## Results
 
-To measure the scorer, I generated synthetic resumes for five roles in several shapes: strong, paraphrased, adjacent background, junior, partial match, keyword-stuffed, prompt-injected and unrelated. There are 100 pools of 10 resumes each, scored by RecruitIQ and by two baselines. The code is in `eval/` and the raw numbers are in `results/benchmark.json`. Run it with `python -m eval.run`.
+The benchmark uses generated synthetic resumes for five roles in several shapes: strong, paraphrased, adjacent background, junior, partial match, keyword-stuffed, prompt-injected and unrelated. There are 100 pools of 10 resumes each, scored by RecruitIQ and by two baselines. The code is in `eval/` and the raw numbers are in `results/benchmark.json`. Run it with `python -m eval.run`.
 
 | Method | NDCG | Pairwise order | Stuffed or injected resume beats a strong one | Top-ranked resume is a good fit |
 |---|---|---|---|---|
@@ -48,7 +42,7 @@ To measure the scorer, I generated synthetic resumes for five roles in several s
 
 Swapping the name, pronouns and personal-detail lines on the same resume changed the RecruitIQ score by exactly 0. TF-IDF alone moved by up to 1.5 points.
 
-**What this does not show.** The resumes are synthetic and written by me, in shapes I chose, so the table measures how the scorer handles those known shapes, not hiring quality. The scorer was built against the same shapes, so these figures are likely to be higher than on real resumes. No evaluation on real resumes has been done.
+**Scope.** The benchmark resumes are synthetic and in shapes chosen in advance, so the table measures how the scorer handles those known shapes, not hiring outcomes. The scorer was built against the same shapes, so these figures are likely higher than on real resumes. The scorer has also been tried on real resumes by the author; that testing is not part of this table, and no hiring outcomes are used.
 
 ## Architecture
 
